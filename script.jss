@@ -78,6 +78,8 @@ const restartButton = document.getElementById("restart-btn");
 const resultTitle = document.getElementById("result-title");
 const resultDescription = document.getElementById("result-description");
 const resultTally = document.getElementById("result-tally");
+const startScreen = document.getElementById("start-screen");
+const startButton = document.getElementById("start-btn");
 
 // =====================================================
 // STEP 3: Variables that change while the quiz runs
@@ -94,6 +96,15 @@ let unansweredCount = 0;        // questions skipped or timed out
 // =====================================================
 // STEP 4: Start (or restart) the quiz
 // =====================================================
+// Show the welcome page (also used by the cross button)
+function showStartScreen() {
+  clearInterval(timerId);          // stop the countdown if a quiz was running
+  clearTimeout(advanceTimeoutId);
+
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  startScreen.classList.remove("hidden");
+}
 function startQuiz() {
   clearInterval(timerId);
   clearTimeout(advanceTimeoutId);
@@ -103,6 +114,7 @@ function startQuiz() {
   wrongCount = 0;
   unansweredCount = 0;
 
+  startScreen.classList.add("hidden");
   resultScreen.classList.add("hidden");
   quizScreen.classList.remove("hidden");
 
@@ -255,7 +267,8 @@ function showResults() {
 // STEP 10: Connect buttons to functions, then begin
 // =====================================================
 nextButton.addEventListener("click", goToNextQuestion);
-exitButton.addEventListener("click", startQuiz);
+startButton.addEventListener("click", startQuiz);
+exitButton.addEventListener("click", showStartScreen);   // cross button goes back to the start page
 restartButton.addEventListener("click", startQuiz);
 
-startQuiz();
+showStartScreen();   // the page now opens on the welcome screen

@@ -279,3 +279,19 @@ body {
   border: 2px solid var(--red);
   background: rgba(255, 77, 77, 0.25);
 }
+/* ---------- 9. Start screen ---------- */
+.start-screen {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.start-title {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.start-text {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
