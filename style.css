@@ -4,3 +4,267 @@
     box-sizing: border-box;
     font-family: "Roboto";
 }
+/* ---------- 1. Colours and basic reset ---------- */
+:root {
+  --page-bg: #0d1017;       /* area outside the app */
+  --app-bg: #181c25;        /* dark navy panel from the screenshot */
+  --box-bg: #121212;        /* near-black boxes */
+  --border: #d9d9d9;        /* thin light border around boxes */
+  --green: #00e600;         /* progress bar + selected answer */
+  --red: #ff4d4d;           /* timer turns red when time is low */
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1rem;
+}
+
+/* ---------- 2. The main app panel ---------- */
+.app {
+  width: 100%;
+  max-width: 980px;
+  min-height: 560px;
+  background: var(--app-bg);
+  border-radius: 12px;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- 3. Top row: exit button + progress bar ---------- */
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exit-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;           /* makes the button a circle */
+  border: 2px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.exit-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.progress-track {
+  flex: 1;
+  height: 22px;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;                      /* JavaScript changes this */
+  background: var(--green);
+  transition: width 0.4s ease;
+}
+
+/* ---------- 4. Question row ---------- */
+.question-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.question-counter {
+  width: 54px;
+  flex-shrink: 0;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.question-box {
+  flex: 1;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--box-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 1.3rem;
+}
+
+/* ---------- 5. Bottom row: answers + side panel ---------- */
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-left: 70px;            /* lines answers up with the question box */
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 290px;
+}
+
+.answer-btn {
+  min-height: 62px;
+  padding: 0.6rem 1rem;
+  background: var(--box-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer-btn:hover:not(:disabled) {
+  border-color: var(--green);
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+/* The answer the player picked */
+.answer-btn.selected {
+  border: 2px solid var(--green);
+  background: rgba(0, 230, 0, 0.15);
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.next-btn {
+  padding: 0.7rem 1.8rem;
+  background: var(--green);
+  color: #000;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.next-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* The countdown circle */
+.timer {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--box-bg);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.timer.low {                      /* added by JavaScript at 5 seconds or less */
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ---------- 6. Result screen ---------- */
+.result-screen {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.result-label {
+  opacity: 0.7;
+}
+
+.result-title {
+  font-size: 2.5rem;
+  margin: 0.5rem 0 1rem;
+  color: var(--green);
+}
+
+.result-description {
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+.result-tally {
+  list-style: none;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+/* ---------- 7. Phones and small screens ---------- */
+@media (max-width: 700px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .question-counter {
+    width: auto;
+  }
+
+  .question-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .question-box {
+    width: 100%;
+    font-size: 1.1rem;
+  }
+
+  .bottom-row {
+    flex-direction: column-reverse;   /* timer and Next go above the answers */
+    align-items: stretch;
+    padding-left: 0;
+  }
+
+  .answers {
+    max-width: none;
+  }
+
+  .side-panel {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
