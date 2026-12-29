@@ -263,9 +263,9 @@ function showResults() {
   });
 }
 
-// =====================================================
+
 // STEP 10: Connect buttons to functions, then begin
-// =====================================================
+
 nextButton.addEventListener("click", goToNextQuestion);
 startButton.addEventListener("click", startQuiz);
 exitButton.addEventListener("click", showStartScreen);   // cross button goes back to the start page
